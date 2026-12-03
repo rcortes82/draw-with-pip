@@ -89,48 +89,6 @@
     return s;
   }
 
-  const owl = {
-    id: 'owl', name: 'Little owl', theme: 'animals', minTier: 1, maxTier: 5, skills: 'circles, patterns, feathers and feelings',
-    clip: OB,
-    twists: ['give your owl a woolly scarf', 'draw a big round moon behind your owl', 'add a baby owl on the branch', 'give your owl a tiny party hat'],
-    steps: [
-      { t: 'Get ready', say: 'Find a pencil and a piece of paper. Hold your pencil gently. Today we are drawing a little owl sitting on a branch.', p: 1, preview: 1 },
-      { t: 'Egg-shaped body', say: 'Draw a big egg shape, standing up tall. Start at the top, go down the left side, then come back up the right side.', p: 2,
-        strokes: [{ d: 'M200,125 A95,115 0 0 0 200,355', tone: 'line', arrow: 1 }, { d: 'M200,125 A95,115 0 0 1 200,355', tone: 'line', arrow: 1 }] },
-      { t: 'Ear tufts', say: 'Draw two pointy ear tufts on top of the head, like two little triangles.', p: 2,
-        strokes: [{ d: 'M140,151 L126,104 L170,131', tone: 'line', arrow: 1 }, { d: 'M260,151 L274,104 L230,131', tone: 'line', arrow: 1 }] },
-      { t: 'Big round eyes', say: 'Draw two big circles for eyes, side by side, so they nearly touch.', p: 2,
-        strokes: [{ d: circ(162, 200, 34), tone: 'line', arrow: 1 }, { d: circ(238, 200, 34), tone: 'line', arrow: 1 }] },
-      { t: 'Colour the pupils', lv: [1, 2, 3, 4], say: 'Draw a small circle in each eye and colour it in dark. Leave a tiny white dot in each one, so the eyes sparkle.', p: 3,
-        strokes: [{ d: 'M152,204 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0', tone: 'fill' }, { d: 'M220,204 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0', tone: 'fill' },
-                  { d: 'M167,198 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0', tone: 'white' }, { d: 'M235,198 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0', tone: 'white' }] },
-      { t: 'Looking up', lv: [5], say: 'Draw small pupils near the top of each eye, as if your owl is looking up. Colour them dark and leave a tiny white sparkle.', p: 3,
-        strokes: [{ d: 'M157,188 a9,9 0 1 0 18,0 a9,9 0 1 0 -18,0', tone: 'fill' }, { d: 'M225,188 a9,9 0 1 0 18,0 a9,9 0 1 0 -18,0', tone: 'fill' },
-                  { d: 'M167,184 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0', tone: 'white' }, { d: 'M235,184 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0', tone: 'white' }] },
-      { t: 'Little beak', lv: [1, 2, 3, 4], say: 'Draw a small pointy beak between the eyes, like a little triangle pointing down.', p: 2,
-        strokes: [{ d: 'M190,228 L200,252 L210,228 Z', tone: 'line', arrow: 1 }] },
-      { t: 'Open beak', lv: [5], say: 'Draw the beak open: a small triangle on top, and another underneath with a gap between, as if your owl is saying "Oh!"', p: 2,
-        strokes: [{ d: 'M189,226 L200,240 L211,226 Z', tone: 'line', arrow: 1 }, { d: 'M193,246 L200,258 L207,246 Z', tone: 'line', arrow: 1 }] },
-      { t: 'Wings', say: 'Draw a curved wing on each side of the body. Start near the eyes and curve down to the bottom.', p: 2,
-        strokes: [{ d: 'M122,215 C112,260 120,305 152,330', tone: 'line', arrow: 1 }, { d: 'M278,215 C288,260 280,305 248,330', tone: 'line', arrow: 1 }] },
-      { t: 'Tummy feathers', say: 'Draw little U shapes on the tummy, in rows, like a pattern. Three, then four, then three.', p: 1, strokes: tummy },
-      { t: 'Feet and branch', say: 'Draw a long branch under the owl with two wavy lines. Then add three little toes on each foot, hugging the branch.', p: 2,
-        strokes: [{ d: 'M60,366 C150,358 260,372 345,362', tone: 'line', arrow: 1 }, { d: 'M60,384 C150,378 260,390 345,380', tone: 'line', arrow: 1 }, { d: 'M345,362 C352,368 352,376 345,380', tone: 'line' },
-                  { d: 'M162,350 Q160,360 164,368', tone: 'line', arrow: 1 }, { d: 'M172,353 L172,370', tone: 'line' }, { d: 'M182,350 Q184,360 180,368', tone: 'line' },
-                  { d: 'M218,350 Q216,360 220,368', tone: 'line' }, { d: 'M228,353 L228,370', tone: 'line' }, { d: 'M238,350 Q240,360 236,368', tone: 'line' }] },
-      { t: 'Shadow side', lv: [2, 3, 4, 5], say: 'The light comes from the top left. Shade the right side of the owl with curved lines that follow its round body. Press lightly.', p: 1, sun: 1, strokes: oShade },
-      { t: 'Feather flicks', lv: [3, 4], say: 'Add frowny eyebrows over the eyes, then lots of tiny flicks on the wings. Short, quick strokes look like real feathers.', p: 2, strokes: flicks },
-      { t: 'Feather flicks', lv: [5], say: 'Add lots of tiny flicks on the wings. Short, quick strokes look like real feathers.', p: 2, strokes: flicks.slice(2) },
-      { t: 'Deeper shadows', lv: [4, 5], say: 'Press a bit harder along the shadow edge of the body, under each eye on the right, and under the branch. Deep shadows make your owl pop off the page.', p: 3, strokes: oDeep },
-      { t: 'Surprised!', lv: [5], say: 'Animators show feelings with eyebrows, eyes and mouth. Draw eyebrows high up and curved. With the small pupils and open beak, your owl now looks surprised!', p: 2,
-        strokes: [{ d: 'M134,152 Q160,124 190,148', tone: 'dark', arrow: 1 }, { d: 'M266,152 Q240,124 210,148', tone: 'dark', arrow: 1 }] },
-      { t: 'Feelings sheet', lv: [5], page: 1, say: 'Animators practise feelings. On a new piece of paper, draw three owl faces: happy, sleepy and cross. Watch how the eyes and eyebrows change each feeling.', p: 2,
-        labels: [[80, 300, 'happy'], [200, 300, 'sleepy'], [320, 300, 'cross']], strokes: [].concat(face(80, 210, 'happy'), face(200, 210, 'sleepy'), face(320, 210, 'cross')) },
-      { t: 'All done!', say: 'Hoo-ray, you did it! Hold your owl next to the screen. What looks the same? What would you change next time?', done: 1 }
-    ]
-  };
-
-
   /* ---------- shared helpers for the character lessons ---------- */
   const rrect = (x, y, w, h, r) => 'M' + (x + r) + ',' + y + ' H' + (x + w - r) + ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + ' V' + (y + h - r) + ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + ' H' + (x + r) + ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z';
   const spark = (x, y, r) => 'M' + x + ',' + (y - r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y + r) + ' Q' + x + ',' + y + ' ' + (x - r) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y - r) + ' Z';
@@ -139,6 +97,158 @@
   const hatch = (xs, y0, y1) => xs.map((x, i) => ({ d: 'M' + x + ',' + y0 + ' L' + x + ',' + y1, tone: 'shade', clip: 1, arrow: i === 0 }));
   const flat = (ys, x0, x1) => ys.map((y, i) => ({ d: 'M' + (x0 + i * 6) + ',' + y + ' L' + (x1 - i * 6) + ',' + y, tone: 'shade', arrow: i === 0 }));
   const fair = arr => { arr[0].arrow = 1; return arr; };
+
+  /* ---------- Little owl: five tiers, from colouring-book outline to ink illustration ---------- */
+  let os = 11; const orr = () => (os = (os * 16807) % 2147483647) / 2147483647;
+  const OW = {
+    body: 'M132,124 C160,98 240,98 268,124 C300,154 310,210 304,262 C298,312 278,342 250,354 C230,362 170,362 150,354 C122,342 102,312 96,262 C90,210 100,154 132,124 Z',
+    disc: 'M200,150 C185,128 140,124 122,150 C104,176 110,220 140,236 C160,246 186,240 200,252 C214,240 240,246 260,236 C290,220 296,176 278,150 C260,124 215,128 200,150 Z',
+    chest: 'M150,262 C150,302 166,338 200,346 C234,338 250,302 250,262 C232,272 216,270 200,262 C184,270 168,272 150,262 Z',
+    wingL: 'M112,226 C92,268 96,322 142,352 C152,328 154,294 150,262 C142,246 128,234 112,226 Z',
+    wingR: 'M288,226 C308,268 304,322 258,352 C248,328 246,294 250,262 C258,246 272,234 288,226 Z',
+    branch: 'M28,372 C120,362 250,362 372,350 L372,366 C250,380 120,382 28,388 Z'
+  };
+  const bz = (P, t) => { const u = 1 - t; return [u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0], u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1]]; };
+  const L2 = (x0, y0, x1, y1, tone, ex) => Object.assign({ d: 'M' + f(x0) + ',' + f(y0) + ' L' + f(x1) + ',' + f(y1), tone }, ex || {});
+  const Q2 = (x0, y0, cx, cy, x1, y1, tone, ex) => Object.assign({ d: 'M' + f(x0) + ',' + f(y0) + ' Q' + f(cx) + ',' + f(cy) + ' ' + f(x1) + ',' + f(y1), tone }, ex || {});
+  const Uq = (x, y, w, tone) => ({ d: 'M' + f(x - w) + ',' + f(y) + ' Q' + f(x) + ',' + f(y + w * 1.4) + ' ' + f(x + w) + ',' + f(y), tone: tone || 'line' });
+  const inE = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
+  const first = a => { if (a.length) a[0].arrow = 1; return a; };
+  const EYES = [[163, 190], [237, 190]];
+
+  const owlEyes = [];
+  for (const [cx, cy] of EYES) owlEyes.push({ d: circ(cx, cy, 30), tone: 'line', arrow: 1 });
+  for (const [cx, cy] of EYES) { const px = cx + (cx < 200 ? 3 : -3); owlEyes.push({ d: dot(px, cy + 2, 14), tone: 'fill' }, { d: dot(px + 5, cy - 4, 5), tone: 'white' }, { d: dot(px - 5, cy + 8, 2), tone: 'white' }); }
+
+  // Easy chest pattern, then a second staggered set for Intermediate and up
+  const chestU = (y0, off) => { const a = []; let r = 0; for (let y = y0; y <= 340; y += 14, r++) for (let x = 156 + ((r % 2) ? 9 : 0) + off; x <= 246; x += 18) if (inE(x, y, 200, 304, 44, 40)) a.push(Uq(x, y, 6)); return first(a); };
+  const chestEasy = chestU(280, 0), chestMore = chestU(287, 4.5);
+
+  const wingLP = [[112, 226], [92, 268], [96, 322], [142, 352]], wingRP = wingLP.map(([x, y]) => [400 - x, y]);
+  const wingHatch = (P, side, clip) => { const a = []; for (let t = 0.05; t < 0.97; t += 0.04) { const [x, y] = bz(P, t), [x2, y2] = bz(P, t + 0.01); let tx = x2 - x, ty = y2 - y; const m = Math.hypot(tx, ty); tx /= m; ty /= m; const nx = side * ty, ny = -side * tx, len = 13 + orr() * 8; a.push(L2(x + nx * 2, y + ny * 2, x + nx * len + tx * 5, y + ny * len + ty * 5, 'fine', { clip })); } return first(a); };
+  const wingEasy = [{ d: 'M120,268 C114,294 120,318 136,336', tone: 'line', arrow: 1 }, { d: 'M133,268 C129,292 133,316 146,334', tone: 'line' }, { d: 'M280,268 C286,294 280,318 264,336', tone: 'line', arrow: 1 }, { d: 'M267,268 C271,292 267,316 254,334', tone: 'line' }];
+  const wingLayers = first([[118, 250], [132, 248], [124, 262], [138, 260], [282, 250], [268, 248], [276, 262], [262, 260]].map(([x, y]) => Uq(x, y, 6)).concat([[128, 338], [140, 344], [272, 338], [260, 344]].map(([x, y]) => Uq(x, y, 5, 'shade'))));
+  const wingCross = []; for (const [clip, x0, x1] of [['wingL', 96, 152], ['wingR', 248, 304]]) for (let y = 272; y < 352; y += 6) for (let x = x0; x < x1; x += 6) wingCross.push(L2(x, y, x + (clip === 'wingL' ? 6 : -6), y + 6, 'hair', { clip }));
+  first(wingCross);
+
+  const toe = x => 'M' + (x - 4.5) + ',352 L' + (x - 4.5) + ',366 Q' + (x - 4.5) + ',372 ' + x + ',372 Q' + (x + 4.5) + ',372 ' + (x + 4.5) + ',366 L' + (x + 4.5) + ',352';
+  const TOES = [168, 178, 188, 212, 222, 232];
+  const owlFeet = first(TOES.map(x => ({ d: toe(x), tone: 'line' })));
+  const talons = first(TOES.map(x => Q2(x - 2, 371, x, 379, x + 4, 374, 'dark')));
+  const tailX = [182, 191, 200, 209];
+  const owlTail = first(tailX.map(x => ({ d: 'M' + x + ',384 L' + x + ',393 Q' + (x + 4.5) + ',399 ' + (x + 9) + ',393 L' + (x + 9) + ',384', tone: 'line' })));
+  const tailHatch = first([].concat(...tailX.map(x => [L2(x + 3, 386, x + 3, 394, 'hair'), L2(x + 6, 386, x + 6, 394, 'hair')])));
+  const yb = x => 388 - (x - 28) * 22 / 344 - 6 * Math.sin(Math.PI * (x - 28) / 344);
+  const owlBranch = [{ d: 'M28,372 C120,362 250,362 372,350', tone: 'line', arrow: 1 }, { d: 'M28,388 C120,382 250,380 372,366', tone: 'line', arrow: 1 }, { d: 'M28,372 C22,378 22,384 28,388', tone: 'line' }, { d: 'M372,350 C378,356 378,362 372,366', tone: 'line' }];
+  const branchHatch = []; for (let x = 36; x < 368; x += 7) branchHatch.push(L2(x, yb(x) - 2, x + 5, yb(x) - 11, 'fine', { clip: 'branch' }));
+  branchHatch.push({ d: 'M326,357 C334,342 346,334 362,326', tone: 'line', arrow: 1 }, { d: 'M341,342 L358,341', tone: 'line' }); first(branchHatch);
+  const branchDeep = [{ d: 'M50,378 Q150,370 238,371', tone: 'hair', arrow: 1 }, { d: 'M262,368 Q310,364 352,359', tone: 'hair' }, { d: oval(300, 364, 7, 3, -5), tone: 'line' }, Q2(158, 372, 200, 380, 244, 370, 'dark', { clip: 'branch' })];
+  for (let x = 40; x < 368; x += 10) branchDeep.push(L2(x, yb(x) - 2, x - 5, yb(x) - 10, 'hair', { clip: 'branch' }));
+
+  const lids = [{ d: 'M131,180 Q163,136 195,180', tone: 'line', arrow: 1 }, { d: 'M205,180 Q237,136 269,180', tone: 'line' }, { d: 'M184,152 Q195,158 200,168 Q205,158 216,152', tone: 'line', arrow: 1 }];
+  const tuftLines = [{ d: 'M112,96 C122,104 130,112 136,120', tone: 'shade', arrow: 1 }, { d: 'M106,88 C116,97 124,106 130,114', tone: 'shade' }, { d: 'M288,96 C278,104 270,112 264,120', tone: 'shade' }, { d: 'M294,88 C284,97 276,106 270,114', tone: 'shade' }];
+  const eyeDetail = []; for (const [cx, cy] of EYES) { const px = cx + (cx < 200 ? 3 : -3); eyeDetail.push({ d: circ(px, cy + 2, 22), tone: 'shade' }); for (let a = 0; a < 360; a += 30) { const t = rad(a); eyeDetail.push(L2(px + 15 * Math.cos(t), cy + 2 + 15 * Math.sin(t), px + 22 * Math.cos(t), cy + 2 + 22 * Math.sin(t), 'hair')); } eyeDetail.push({ d: arcE(cx, cy, 26, 26, 25, 155), tone: 'fine' }); }
+  first(eyeDetail);
+  const discRays = []; EYES.forEach(([cx, cy], i) => { for (let a = 0; a < 360; a += 12) { const d = ((a - (i ? 180 : 0)) + 540) % 360 - 180; if (Math.abs(d) < 42) continue; const t = rad(a), r2 = 44 + orr() * 10; discRays.push(L2(cx + 33 * Math.cos(t), cy + 33 * Math.sin(t), cx + r2 * Math.cos(t), cy + r2 * Math.sin(t), 'hair', { clip: 'disc' })); } }); first(discRays);
+  const discDeep = []; EYES.forEach(([cx, cy], i) => { for (let a = 0; a < 360; a += 8) { const d = ((a - (i ? 180 : 0)) + 540) % 360 - 180; if (Math.abs(d) < 48) continue; const t = rad(a); discDeep.push(L2(cx + 48 * Math.cos(t), cy + 48 * Math.sin(t), cx + (60 + orr() * 8) * Math.cos(t), cy + (60 + orr() * 8) * Math.sin(t), 'hair', { clip: 'disc' })); } });
+  discDeep.push(...EYES.map(([cx, cy]) => ({ d: circ(cx, cy, 31), tone: 'dark' })), Q2(148, 244, 174, 254, 197, 256, 'dark'), Q2(252, 244, 226, 254, 203, 256, 'dark'), L2(203, 240, 203, 256, 'hair'), L2(206, 238, 205, 250, 'hair')); first(discDeep);
+  const flicksAll = []; for (let x = 140; x <= 260; x += 7) { const top = Math.abs(x - 200) < 16 ? 146 : 128; for (let y = 118 + (x % 2) * 3; y < top; y += 8) flicksAll.push(Q2(x, y, x + 2, y + 4, x + 1, y + 8, 'hair', { clip: 'body' })); }
+  for (let a = 200; a <= 340; a += 9) { const t = rad(a), x = 200 + 66 * Math.cos(t) * -1, y = 300 + 52 * Math.sin(t) * -1; if (y > 250) flicksAll.push(Q2(x, y, x + 3, y + 4, x + 1, y + 9, 'hair', { clip: 'body' })); }
+  first(flicksAll);
+  const chestFluff = []; { let r = 0; for (let y = 268; y < 344; y += 8, r++) for (let x = 154 + (r % 2) * 3.5; x < 248; x += 7) if (inE(x, y, 200, 304, 46, 40) && orr() > .2) chestFluff.push(Q2(x, y, x + 2, y + 4, x, y + 8, 'hair', { clip: 'chest' })); } first(chestFluff);
+  const bodyShade = []; for (let y = 136; y < 356; y += 6) for (let x = 230; x < 306; x += 6) { if (!inE(x, y, 200, 238, 103, 123)) continue; if (Math.hypot(x - 237, y - 190) < 50 && y < 246) continue; if (x < 244 + (y < 250 ? 26 : 0)) continue; bodyShade.push(L2(x, y, x + 5, y - 5, 'hair', { clip: 'body' })); }
+  for (let y = 290; y < 356; y += 6) for (let x = 256; x < 306; x += 6) if (inE(x, y, 200, 238, 103, 123)) bodyShade.push(L2(x, y, x + 5, y + 5, 'hair', { clip: 'body' }));
+  first(bodyShade);
+
+  /* Pro (lifelike) generators */
+  const SEG = { body: [[[132, 124], [160, 98], [240, 98], [268, 124]], [[268, 124], [300, 154], [310, 210], [304, 262]], [[304, 262], [298, 312], [278, 342], [250, 354]], [[250, 354], [230, 362], [170, 362], [150, 354]], [[150, 354], [122, 342], [102, 312], [96, 262]], [[96, 262], [90, 210], [100, 154], [132, 124]]],
+    disc: [[[200, 150], [185, 128], [140, 124], [122, 150]], [[122, 150], [104, 176], [110, 220], [140, 236]], [[140, 236], [160, 246], [186, 240], [200, 252]], [[200, 252], [214, 240], [240, 246], [260, 236]], [[260, 236], [290, 220], [296, 176], [278, 150]], [[278, 150], [260, 124], [215, 128], [200, 150]]] };
+  const along = (segs, step, fn) => { for (const P of segs) for (let t = 0; t < 1; t += step) { const [x, y] = bz(P, t), [x2, y2] = bz(P, Math.min(1, t + 0.01)); let tx = x2 - x, ty = y2 - y; const m = Math.hypot(tx, ty) || 1; fn(x, y, tx / m, ty / m); } };
+  const featherEdge = []; along(SEG.body, 0.03, (x, y, tx, ty) => { const nx = ty, ny = -tx, l = 3 + orr() * 4; featherEdge.push(Q2(x - nx * 4, y - ny * 4, x + nx * l * .6 + tx * 3, y + ny * l * .6 + ty * 3, x + nx * l + tx * 6, y + ny * l + ty * 6, 'fine')); }); first(featherEdge);
+  const discRuff = []; along(SEG.disc, 0.03, (x, y, tx, ty) => { const nx = ty, ny = -tx; discRuff.push(L2(x - nx * 2 - tx, y - ny * 2 - ty, x + nx * 3 + tx * 2, y + ny * 3 + ty * 2, discRuff.length % 3 ? 'fine' : 'dark')); }); first(discRuff);
+  const tuftPro = []; for (const sgn of [1, -1]) for (let k = 0; k < 7; k++) { const bx = 200 - sgn * (68 - k * 3.4), by = 128 - k * 2, tx = 200 - sgn * (112 - k * 5), ty = 74 + k * 5; tuftPro.push(Q2(bx, by, (bx + tx) / 2 - sgn * 5, (by + ty) / 2 - 2, tx, ty, k === 0 || k === 6 ? 'line' : 'fine')); } first(tuftPro);
+  const eyePro = []; for (const [cx, cy] of EYES) { const px = cx + (cx < 200 ? 3 : -3), py = cy + 2;
+    for (let a = 0; a < 360; a += 6) { const t = rad(a), r2 = a % 12 ? 21 : 23; eyePro.push(L2(px + 15 * Math.cos(t), py + 15 * Math.sin(t), px + r2 * Math.cos(t), py + r2 * Math.sin(t), 'hair')); }
+    eyePro.push({ d: circ(px, py, 23), tone: 'fine' }, { d: circ(cx, cy, 32), tone: 'dark' });
+    for (const r of [17, 19, 21]) eyePro.push({ d: arcE(px, py, r, r, 200, 340), tone: 'fine' });
+    for (let a = 200; a <= 340; a += 10) { const t = rad(a); eyePro.push(L2(cx + 36 * Math.cos(t), cy + 36 * Math.sin(t), cx + (42 + orr() * 5) * Math.cos(t), cy + (42 + orr() * 5) * Math.sin(t), 'fine', { clip: 'disc' })); } }
+  eyePro.push({ d: 'M131,176 Q163,130 195,176', tone: 'line' }, { d: 'M205,176 Q237,130 269,176', tone: 'line' }); first(eyePro);
+  const headPro = []; { let r = 0; for (let y = 112; y < 146; y += 6, r++) for (let x = 136 + (r % 2) * 4.5; x < 266; x += 9) { if (y > 128 && Math.abs(x - 200) > 16) continue; const jx = x + (orr() - .5) * 4, jy = y + (orr() - .5) * 3, w = 3 + orr() * 1.8; headPro.push(Q2(jx - w, jy, jx, jy + w, jx + w, jy, 'hair', { clip: 'body' })); if (orr() < .15) headPro.push(Q2(jx, jy + 1, jx + 1, jy + 3, jx, jy + 5, 'fine', { clip: 'body' })); } } first(headPro);
+  const chestPro = []; { let r = 0, y = 256; while (y < 352) { const sz = 5 + (y - 256) / 24; for (let x = 148 + (r % 2) * sz; x < 254; x += sz * 2) { if (!inE(x, y, 200, 300, 58, 58)) continue; const jx = x + (orr() - .5) * 3, jy = y + (orr() - .5) * 2.5, tilt = (jx - 200) / 60 * 2, w = sz * (.85 + orr() * .3);
+      chestPro.push({ d: 'M' + f(jx - w) + ',' + f(jy - tilt) + ' C' + f(jx - w) + ',' + f(jy + w * 1.4) + ' ' + f(jx + w) + ',' + f(jy + w * 1.4) + ' ' + f(jx + w) + ',' + f(jy + tilt), tone: 'fine', clip: 'body' });
+      if (orr() < .5) chestPro.push(L2(jx, jy + w * .1, jx + tilt * .3, jy + w * .9, 'hair', { clip: 'body' }));
+      if (orr() < .22) chestPro.push(Q2(jx - 1.2, jy + w * .3, jx, jy + w * 1.3, jx + 1.2, jy + w * .3, 'dark', { clip: 'body' })); } y += sz * 1.15; r++; } } first(chestPro);
+  const wingPro = []; for (const sgn of [1, -1]) { const X = x => sgn > 0 ? x : 400 - x, clip = sgn > 0 ? 'wingL' : 'wingR';
+    for (const [x, y] of [[116, 246], [128, 242], [140, 246], [112, 260], [124, 257], [136, 258], [146, 262], [118, 274], [130, 272], [142, 274]]) wingPro.push({ d: 'M' + f(X(x - 6)) + ',' + y + ' Q' + f(X(x)) + ',' + (y + 11) + ' ' + f(X(x + 6)) + ',' + y, tone: 'fine', clip });
+    for (let k = 0; k < 5; k++) { const x0 = 106 + k * 9, y0 = 282, x1 = 120 + k * 7, y1 = 346 - k * 2; wingPro.push(Q2(X(x0), y0, X(x0 - 4), (y0 + y1) / 2, X(x1), y1, 'line', { clip }));
+      for (let b = 0; b < 4; b++) { const yy = 294 + b * 13 + k; wingPro.push(L2(X(x0 - 2 + b * 1.5), yy, X(x0 + 6 + b * 1.5), yy + 3, 'dark', { clip })); } } }
+  first(wingPro);
+  const bodyContour = []; for (let k = .6; k <= .99; k += .028) bodyContour.push({ d: arcE(200, 250, 100 * k, 118 * k, 8, 84), tone: 'hair', clip: 'body' });
+  for (let k = .78; k <= .99; k += .03) bodyContour.push({ d: arcE(214, 236, 100 * k, 118 * k, 30, 96), tone: 'hair', clip: 'body' });
+  for (let k = .86; k <= .99; k += .03) bodyContour.push({ d: arcE(200, 250, 100 * k, 118 * k, 100, 160), tone: 'hair', clip: 'body' });
+  first(bodyContour);
+  const toePro = []; for (const x of TOES) for (let y = 355; y < 368; y += 3.5) toePro.push(Q2(x - 4, y, x, y + 1.5, x + 4, y, 'hair'));
+  for (let x = 162; x < 240; x += 4) if (x < 194 || x > 206) toePro.push(Q2(x, 344, x + 1, 349, x - 1, 354, 'fine'));
+  first(toePro);
+
+  const owl = {
+    id: 'owl', name: 'Little owl', theme: 'animals', minTier: 1, maxTier: 5, skills: 'shapes, patterns, feather texture and ink shading',
+    clip: OW.body, clips: OW,
+    twists: ['give your owl a woolly scarf', 'add a baby owl on the branch', 'give your owl a tiny party hat', 'draw a mouse peeking up at your owl'],
+    steps: [
+      { t: 'Get ready', say: 'Find a pencil and a piece of paper. Hold your pencil gently. Today we are drawing an owl sitting on a branch.', p: 1, preview: 1 },
+      { t: 'Helper shapes', lv: [2, 3, 4, 5], say: 'Artists start with light helper shapes. Draw a big egg for the body, two circles for the eyes, a line down the middle and a line for the branch.', p: 1,
+        strokes: [{ d: 'M200,116 A102,122 0 0 0 200,360', tone: 'guide', arrow: 1 }, { d: 'M200,116 A102,122 0 0 1 200,360', tone: 'guide' }, { d: circ(163, 190, 30), tone: 'guide' }, { d: circ(237, 190, 30), tone: 'guide' }, { d: 'M200,100 L200,372', tone: 'guide', arrow: 1 }, { d: 'M28,380 L372,358', tone: 'guide', arrow: 1 }] },
+      { t: 'Head and body', lv: [1, 2, 3], say: 'Draw one big rounded shape for the head and body together. Owls have no neck! Start at the top, then round down each side.', p: 2,
+        strokes: [{ d: OW.body, tone: 'line', arrow: 1 }] },
+      { t: 'Head and body', lv: [4, 5], say: 'Draw one big rounded shape for the head and body together, very lightly. Later, feathers will make the real edge.', p: 1,
+        strokes: [{ d: OW.body, tone: 'fine', arrow: 1 }] },
+      { t: 'Ear tufts', lv: [1, 2, 3], say: 'Draw a pointy feather tuft at each top corner of the head, leaning outwards.', p: 2,
+        strokes: [{ d: 'M128,126 C116,108 106,94 96,78 C114,88 132,100 150,114', tone: 'line', arrow: 1 }, { d: 'M272,126 C284,108 294,94 304,78 C286,88 268,100 250,114', tone: 'line', arrow: 1 }] },
+      { t: 'Feather tufts', lv: [4, 5], say: 'Draw each ear tuft as a bunch of long curved feathers fanning out from the top corners of the head.', p: 2, demo: 3, strokes: tuftPro },
+      { t: 'Face mask', say: 'Draw a big heart shape for the face, dipping in at the top and coming to a point at the bottom.', p: 2, strokes: [{ d: OW.disc, tone: 'line', arrow: 1 }] },
+      { t: 'Big eyes', say: 'Draw two big round eyes inside the face. Colour the middles dark, but leave one big and one small white sparkle in each.', p: 3, strokes: owlEyes },
+      { t: 'Lids and brow', lv: [2, 3, 4, 5], say: 'Draw a curved lid above each eye, then a V shape between the eyes, like a frowny brow. This gives your owl character.', p: 2, strokes: lids },
+      { t: 'Hooked beak', say: 'Draw a small hooked beak between the eyes, pointing down.', p: 2, strokes: [{ d: 'M192,234 Q200,229 208,234 L201,262 Q199,264 197,258 Z', tone: 'line', arrow: 1 }] },
+      { t: 'Wings', say: 'Draw a folded wing on each side of the body, like a long leaf shape, pointing down.', p: 2,
+        strokes: [{ d: OW.wingL, tone: 'line', arrow: 1 }, { d: OW.wingR, tone: 'line', arrow: 1 }] },
+      { t: 'Wing feathers', lv: [1, 2, 3], say: 'Draw two long curved lines inside each wing. These are the big flight feathers.', p: 2, strokes: wingEasy },
+      { t: 'Chest', lv: [1, 2, 3], say: 'Draw a soft rounded shape on the chest, between the wings. This is the fluffy tummy.', p: 2, strokes: [{ d: OW.chest, tone: 'line', arrow: 1 }] },
+      { t: 'Chest feathers', lv: [1, 2, 3], say: 'Fill the tummy with little U shapes in rows. Move each row along a bit, like bricks in a wall.', p: 1, demo: 4, strokes: chestEasy },
+      { t: 'Feet', say: 'Draw three round toes for each foot at the bottom of the body.', p: 2, strokes: owlFeet },
+      { t: 'Branch', say: 'Draw a long branch under the feet, going slightly uphill, with rounded ends.', p: 2, strokes: owlBranch },
+      { t: 'Tail', say: 'Draw four little tail feathers peeking out under the branch.', p: 2, strokes: owlTail },
+      { t: 'Rub out helpers', lv: [2, 3, 4, 5], say: 'Gently rub out the helper lines. Your owl stays.', p: 0, erase: 1 },
+      { t: 'More chest feathers', lv: [2, 3], say: 'Add more little U shapes in the gaps between the first ones, so the tummy looks full of feathers.', p: 1, demo: 4, strokes: chestMore },
+      { t: 'Tuft feathers', lv: [2, 3], say: 'Draw two curved lines inside each ear tuft, following its shape.', p: 1, strokes: tuftLines },
+      { t: 'Hatch the wings', lv: [2, 3, 4, 5], say: 'Hatching is lots of short lines side by side. Hatch along the outside edge of each wing, every line pointing inwards. Watch a few, then do the rest the same way.', p: 2, demo: 4,
+        strokes: wingHatch(wingLP, 1, 'wingL').concat(wingHatch(wingRP, -1, 'wingR')) },
+      { t: 'Hatch the branch', lv: [2, 3, 4, 5], say: 'Hatch along the bottom of the branch with short slanted lines, then add a little twig at the right end.', p: 2, demo: 4, strokes: branchHatch },
+      { t: 'Tail lines', lv: [2, 3, 4, 5], say: 'Draw two thin lines down each tail feather.', p: 1, demo: 2, strokes: tailHatch },
+      { t: 'Eye detail', lv: [3], say: 'Draw a ring around each dark pupil, then tiny lines from the pupil out to the ring, like the spokes of a wheel. Add a soft curve of shading inside the bottom of each eye.', p: 1, demo: 4, strokes: eyeDetail },
+      { t: 'Face feathers', lv: [3, 4, 5], say: 'Owl faces have feathers that spread out from the eyes like sun rays. Draw short lines going outwards all round each eye, but not between them.', p: 1, demo: 5, strokes: discRays },
+      { t: 'Wing layers', lv: [3], say: 'Draw small U shapes at the top of each wing for the little feathers, and a few at the bottom tips.', p: 2, demo: 3, strokes: wingLayers },
+      { t: 'Fluffy chest', lv: [3], say: 'Fill the chest with tiny soft flicks, all going downwards. Keep your pencil light and quick. Watch a few, then fill the rest.', p: 1, demo: 5, strokes: chestFluff },
+      { t: 'Head feathers', lv: [3], say: 'Add tiny flicks across the top of the head and around the tummy, to show soft feathers everywhere.', p: 1, demo: 5, strokes: flicksAll },
+      { t: 'Talons', lv: [3, 4, 5], say: 'Give each toe a small dark hooked claw, gripping the branch.', p: 3, strokes: talons },
+      { t: 'Realistic eyes', lv: [4, 5], say: 'Fill each iris with fine lines from the pupil to the edge, close together. Shade the top of the iris where the lid casts a shadow, press hard around the outside, and draw a second line on each lid.', p: 2, demo: 6, strokes: eyePro },
+      { t: 'Wing feathers', lv: [4, 5], say: 'Draw the small feathers at the top of each wing like roof tiles, then five long flight feathers below, each with dark stripes across it.', p: 2, demo: 6, strokes: wingPro },
+      { t: 'Chest feathers', lv: [4, 5], say: 'Draw the chest as real feathers: small rounded feather shapes with a line down the middle, tiny at the top and bigger lower down. Give some of them a dark stripe. Watch a few, then cover the whole chest.', p: 2, demo: 6, strokes: chestPro },
+      { t: 'Crown feathers', lv: [4, 5], say: 'Cover the top of the head with tiny curved marks and short dark streaks, like real owl markings.', p: 1, demo: 6, strokes: headPro },
+      { t: 'Feathered edge', lv: [4, 5], say: 'Go all the way round the outside of your owl with short flicks pointing outwards. Now the edge looks soft and feathery instead of a hard line.', p: 2, demo: 6, strokes: featherEdge },
+      { t: 'Face rim', lv: [4, 5], say: 'Owls have a dark rim of tiny feathers round their face. Draw short dark ticks all the way round the heart shape.', p: 3, demo: 6, strokes: discRuff },
+      { t: 'Feathered feet', lv: [4, 5], say: 'Draw tiny curved scales across each toe, and soft feathers covering the tops of the feet.', p: 1, demo: 4, strokes: toePro },
+      { t: 'Shadow side', lv: [4, 5], sun: 1, say: 'Light comes from the top left. Shade the right side and bottom of the body with curved lines that wrap round its shape, like lines on a ball. Then add a second set crossing them where it is darkest.', p: 2, demo: 5, strokes: bodyContour },
+      { t: 'Wing shadows', lv: [4, 5], say: 'Cross-hatch the lower part of each wing, so the wings look tucked in and deep.', p: 2, demo: 4, strokes: wingCross },
+      { t: 'Deep face detail', lv: [4, 5], say: 'Add longer feather lines on the outside of the face, press harder round each eye, and shade under the face and down one side of the beak.', p: 3, demo: 5, strokes: discDeep },
+      { t: 'Bark and shadow', lv: [4, 5], say: 'Draw long bark lines along the branch, a knot, a second layer of hatching, and a dark shadow just under the feet.', p: 3, demo: 4, strokes: branchDeep },
+      { t: 'Surprised!', lv: [5], say: 'Animators show feelings with eyebrows. Draw eyebrows high above the eyes, curving up. Now your owl looks surprised!', p: 3,
+        strokes: [{ d: 'M132,146 Q160,118 190,140', tone: 'dark', arrow: 1 }, { d: 'M268,146 Q240,118 210,140', tone: 'dark', arrow: 1 }] },
+      { t: 'Feelings sheet', lv: [5], page: 1, say: 'Animators practise feelings. On a new piece of paper, draw three owl faces: happy, sleepy and cross. Watch how the eyes and eyebrows change each feeling.', p: 2,
+        labels: [[80, 300, 'happy'], [200, 300, 'sleepy'], [320, 300, 'cross']], strokes: [].concat(face(80, 210, 'happy'), face(200, 210, 'sleepy'), face(320, 210, 'cross')) },
+      { t: 'All done!', say: 'Hoo-ray, you did it! Hold your owl next to the screen. What looks the same? What would you change next time?', done: 1 }
+    ]
+  };
 
   /* ---------- Friendly dinosaur ---------- */
   const DB = 'M135,265 A90,58 0 1 0 315,265 A90,58 0 1 0 135,265 Z';
@@ -296,6 +406,114 @@
       { t: 'All done!', say: 'Beep boop, you did it! Hold your robot next to the screen. What looks the same? What would you change next time?', done: 1 }
     ]
   };
+
+  /* ===== Five-tier upgrades: Easy stays as first drawn; Pro is lifelike ===== */
+  const retag = (L, title, lv, nth) => { const st = L.steps.filter(x => x.t === title)[nth || 0]; if (st) st.lv = lv; };
+  const take = (L, title) => { const i = L.steps.findIndex(x => x.t === title); return i < 0 ? null : L.steps.splice(i, 1)[0]; };
+  const addBeforeDone = (L, steps) => { const i = L.steps.findIndex(x => x.done); L.steps.splice(i, 0, ...steps.filter(Boolean)); };
+  const arcs = (cx, cy, rx, ry, k0, k1, dk, a0, a1, tone, clip) => { const a = []; for (let k = k0; k <= k1 + 1e-9; k += dk) a.push(Object.assign({ d: arcE(cx, cy, rx * k, ry * k, a0, a1), tone }, clip ? { clip } : {})); return first(a); };
+  const shiftD = (d, dx, dy) => d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (m, a, b) => f(+a + dx) + ',' + f(+b + dy));
+  const rotArc = (cx, cy, rx, ry, rot, a0, a1) => { let d = ''; const r = rad(rot); for (let i = 0; i <= 24; i++) { const t = rad(a0 + (a1 - a0) * i / 24), x = rx * Math.cos(t), y = ry * Math.sin(t); d += (i ? 'L' : 'M') + f(cx + x * Math.cos(r) - y * Math.sin(r)) + ',' + f(cy + x * Math.sin(r) + y * Math.cos(r)); } return d; };
+  const lerpP = (A, B, u) => A.map((p, i) => [p[0] + (B[i][0] - p[0]) * u, p[1] + (B[i][1] - p[1]) * u]);
+  const cub = (P, tone, ex) => Object.assign({ d: 'M' + f(P[0][0]) + ',' + f(P[0][1]) + ' C' + P.slice(1).map(q => f(q[0]) + ',' + f(q[1])).join(' '), tone }, ex || {});
+  const across = (A, B, t0, t1, dt, tone, ex) => { const a = []; for (let t = t0; t <= t1 + 1e-9; t += dt) { const [x0, y0] = bz(A, t), [x1, y1] = bz(B, t); a.push(L2(x0, y0, x1, y1, tone, ex)); } return first(a); };
+  const P4 = 'P4';
+
+  /* --- Apple --- */
+  apple.clips = { leaf: 'M206,110 C220,84 252,78 272,86 C258,108 232,116 206,110 Z', shadow: 'M144,333 A88,11 0 1 0 320,333 A88,11 0 1 0 144,333 Z' };
+  const aStreak = offs => first(offs.map(o => ({ d: 'M' + f(200 + o * .3) + ',148 C' + f(200 + o * 1.25) + ',190 ' + f(200 + o * 1.2) + ',282 ' + f(200 + o * .45) + ',312', tone: 'hair', clip: 1 })));
+  const aVeins = []; for (const t of [.2, .4, .6, .8]) { const x = 210 + 60 * t, y = 108 - 21 * t; aVeins.push(L2(x, y, x + 8, y - 9, 'shade'), L2(x, y, x + 8, y + 7, 'shade')); } first(aVeins);
+  const aLeafShade = []; for (let t = .08; t < .95; t += .06) { const x = 210 + 60 * t, y = 108 - 21 * t; aLeafShade.push(L2(x, y + 1, x + 3, y + 9, 'hair', { clip: 'leaf' })); } first(aLeafShade);
+  const aFreck = []; for (let i = 0; i < 34; i++) { const a = rad(-80 + orr() * 230), r = 20 + orr() * 72, x = 200 + r * Math.cos(a), y = 222 + r * Math.sin(a); if (Math.hypot(x - 150, y - 186) < 30) continue; aFreck.push(L2(x, y, x + 1.5, y + 2.5, 'fine', { clip: 1 })); } first(aFreck);
+  const aCastX = []; for (let x = 146; x < 320; x += 5) { aCastX.push(L2(x, 322, x + 9, 344, 'hair', { clip: 'shadow' })); if (x > 196 && x < 280) aCastX.push(L2(x + 9, 322, x, 344, 'hair', { clip: 'shadow' })); } first(aCastX);
+  const aStem = first([{ d: shiftD('M200,142 C197,122 200,104 208,88', 2, 0), tone: 'hair' }, { d: shiftD('M200,142 C197,122 200,104 208,88', -1.5, 0), tone: 'hair' }, L2(196, 92, 206, 86, 'fine')]);
+  retag(apple, 'Apple freckles', [3]);
+  const aLift = take(apple, 'Reflected light');
+  addBeforeDone(apple, [
+    { t: 'Leaf veins', lv: [2, 3, 4], say: 'Draw little veins coming off the middle line of the leaf, pointing towards the tip.', p: 1, strokes: aVeins },
+    { t: 'Skin streaks', lv: [3], say: 'Apples have faint stripes running from the stem to the bottom. Draw four light curved lines that follow the round shape.', p: 1, strokes: aStreak([-56, -20, 20, 56]) },
+    { t: 'Skin streaks', lv: [4], say: 'Apples have faint stripes running from the stem to the bottom. Draw lots of light curved lines that wrap round the apple, closer together at the edges.', p: 1, demo: 3, strokes: aStreak([-82, -68, -54, -40, -26, -12, 12, 26, 40, 54, 68, 82]) },
+    { t: 'Form shading', lv: [4], say: 'Shade the whole apple with curved lines that follow its round shape, like lines on a ball. Leave the shiny spot white, and let the lines get closer together towards the bottom right.', p: 1, demo: 4, strokes: arcs(200, 222, 100, 100, .32, .98, .033, -75, 150, 'hair', 1) },
+    { t: 'Core shadow', lv: [4], say: 'Just before the edge on the shadow side, press harder in a band. This dark band is called the core shadow, and it makes the apple look solid.', p: 3, strokes: arcs(200, 222, 100, 100, .84, .92, .025, -40, 125, 'fine', 1) },
+    { t: 'Cross-hatching', lv: [4], say: 'In the darkest part, at the bottom right, draw a second set of curved lines crossing the first ones.', p: 2, demo: 3, strokes: arcs(214, 236, 100, 100, .55, .95, .04, -10, 110, 'hair', 1) },
+    { t: 'Leaf and stem detail', lv: [4], say: 'Shade the bottom half of the leaf with short lines, and draw thin lines along the stem so it looks woody.', p: 1, demo: 3, strokes: aLeafShade.concat(aStem) },
+    { t: 'Shadow texture', lv: [4], say: 'Fill the shadow on the table with slanted lines, then cross them right under the apple, where it is darkest.', p: 2, demo: 4, strokes: aCastX },
+    { t: 'Speckles', lv: [4], say: 'Add lots of tiny speckles all over the skin, but keep the shiny spot clean.', p: 2, demo: 4, strokes: aFreck },
+    aLift ]);
+
+  /* --- Friendly dinosaur --- */
+  const dNeckB = [[130, 108], [150, 124], [170, 180], [188, 212]], dNeckF = [[110, 139], [120, 175], [132, 215], [144, 240]];
+  const dTailU = [[298, 231], [345, 236], [372, 268], [392, 302]], dTailL = [[302, 296], [330, 300], [360, 304], [392, 302]];
+  dino.clips = { neck: 'M130,108 C150,124 170,180 188,212 L144,240 C132,215 120,175 110,139 Z', head: oval(100, 118, 34, 24, -15) + ' Z', tail: 'M298,231 C345,236 372,268 392,302 C360,304 330,300 302,296 Z' };
+  const dNeckLines = first([.25, .5, .75].map(u => cub(lerpP(dNeckF, dNeckB, u), 'hair', { clip: 'neck' })).concat(across(dNeckF, dNeckB, .3, .96, .07, 'hair', { clip: 'neck' })));
+  const dScalesPro = []; { let r = 0; for (let y = 212; y < 324; y += 8, r++) for (let x = 140 + (r % 2) * 4.5; x < 314; x += 9) if (inE(x, y, 225, 265, 88, 56)) dScalesPro.push(Uq(x + (orr() - .5) * 2, y, 3 + orr(), 'hair')); dScalesPro.forEach(q => q.clip = 1); } first(dScalesPro);
+  const dHead = first([{ d: circ(108, 112, 8), tone: 'fine' }, Q2(96, 101, 108, 95, 121, 103, 'fine'), Q2(112, 125, 122, 129, 128, 121, 'hair'), { d: rotArc(100, 118, 30, 20, -15, 10, 130), tone: 'hair', clip: 'head' }, { d: rotArc(100, 118, 25, 16, -15, 20, 120), tone: 'hair', clip: 'head' }, { d: rotArc(100, 118, 20, 12, -15, 30, 110), tone: 'hair', clip: 'head' }]);
+  const dTail = first([.3, .55, .8].map(u => cub(lerpP(dTailU, dTailL.slice().reverse(), u), 'hair', { clip: 'tail' })).concat(across(dTailU, dTailL.slice().reverse(), .05, .8, .09, 'hair', { clip: 'tail' })));
+  const dLegsPro = []; for (const [a, b] of [[150, 176], [188, 212], [245, 271], [283, 307]]) { for (const y of [330, 338, 346]) dLegsPro.push(Q2(a + 1, y, (a + b) / 2, y + 3, b - 1, y, 'hair')); for (let x = b - 8; x < b; x += 2.5) dLegsPro.push(L2(x, 318, x, 358, 'hair')); for (const o of [5, 13, 21]) dLegsPro.push(Q2(a + o - 2, 364, a + o, 369, a + o + 3, 364, 'fine')); } first(dLegsPro);
+  const dGround = []; for (const x of [62, 104, 336, 368]) dGround.push(Q2(x, 368, x - 3, 358, x - 7, 349, 'fine'), Q2(x, 368, x, 356, x + 1, 346, 'fine'), Q2(x, 368, x + 4, 358, x + 9, 351, 'fine'));
+  dGround.push({ d: oval(88, 377, 7, 4, 0), tone: 'fine' }, { d: oval(304, 379, 9, 4, 0), tone: 'fine' }, { d: oval(344, 375, 5, 3, 0), tone: 'fine' }); first(dGround);
+  addBeforeDone(dino, [
+    { t: 'Neck lines', lv: [3, 4, 5], say: 'Draw a few long lines down the neck, following its curve, and short curved lines across it like soft wrinkles.', p: 1, demo: 3, strokes: dNeckLines },
+    { t: 'Skin scales', lv: [4, 5], say: 'Cover the body with tiny scales: small U shapes in rows, like a crocodile. Watch a few, then fill the body.', p: 1, demo: 5, strokes: dScalesPro },
+    { t: 'Head detail', lv: [4, 5], say: 'Draw a ring round the eye, a bony brow above it, a cheek line, and curved shading under the head.', p: 2, strokes: dHead },
+    { t: 'Tail detail', lv: [4, 5], say: 'Draw long lines down the tail following its curve, and short lines across it, so it looks round and strong.', p: 1, demo: 3, strokes: dTail },
+    { t: 'Leg detail', lv: [4, 5], say: 'Give each leg wrinkles across it, shading down its right side, and three toenails at the bottom.', p: 2, demo: 4, strokes: dLegsPro },
+    { t: 'Body shading', lv: [4, 5], say: 'Shade the body with curved lines that wrap round its round tummy, then cross them at the bottom right where it is darkest.', p: 2, demo: 4, strokes: arcs(225, 265, 90, 58, .6, .98, .035, 15, 165, 'hair', 1).concat(arcs(238, 258, 90, 58, .7, .97, .04, 30, 120, 'hair', 1)) },
+    { t: 'Grass and pebbles', lv: [4, 5], say: 'Add tufts of grass and a few pebbles on the ground, so your dinosaur is standing somewhere real.', p: 1, demo: 3, strokes: dGround } ]);
+
+  /* --- Magic unicorn --- */
+  unicorn.clips = { horn: 'M203,104 L192,38 L226,98 Z', ear: 'M262,122 L280,72 L296,130 Z' };
+  const uMane = 'M236,98 C268,84 302,104 300,136 C328,148 330,186 310,204 C338,220 336,258 316,272 C342,292 338,326 322,344', uFore = 'M234,104 C220,112 222,130 236,134', uNeck = 'M232,102 C275,110 290,150 292,200 C294,250 305,300 320,340';
+  const uManePro = first([1, 2, 3, 4, 5, 6].map(k => ({ d: shiftD(uMane, -k * 3.2, k * .8), tone: k % 2 ? 'fine' : 'hair' })).concat([1, 2].map(k => ({ d: shiftD(uMane, k * 3, -k * .6), tone: 'hair' })), [1, 2, 3].map(k => ({ d: shiftD(uFore, -k * 2, k * 1.5), tone: 'hair' }))));
+  const uNeckPro = first([1, 2, 3, 4, 5, 6, 7].map(k => ({ d: shiftD(uNeck, -k * 5, 0), tone: 'hair', clip: 1 })).concat(arcs(212, 168, 62, 62, .78, .98, .05, 30, 120, 'hair', 1), [.75, .85, .95].map(k => ({ d: rotArc(140, 232, 44 * k, 32 * k, -30, 30, 150), tone: 'hair', clip: 1 }))));
+  const uHorn = []; for (let t = .06; t < .92; t += .07) { const lx = 203 + (192 - 203) * t, ly = 104 + (38 - 104) * t, rx = 226 + (192 - 226) * (t + .05), ry = 98 + (38 - 98) * (t + .05); uHorn.push(L2(lx, ly, rx, ry, 'fine', { clip: 'horn' })); uHorn.push(L2(rx - 3, ry + 1, rx - 1, ry + 6, 'hair', { clip: 'horn' })); } first(uHorn);
+  const uEar = first([{ d: 'M268,124 L281,86 L289,128', tone: 'fine' }].concat([0, 1, 2, 3, 4].map(i => L2(272 + i * 3, 104 + i * 4, 278 + i * 3, 104 + i * 4, 'hair', { clip: 'ear' }))));
+  const uEye = []; for (let a = 0; a < 360; a += 20) { const t = rad(a); uEye.push(L2(195 + 7.5 * Math.cos(t), 170 + 7.5 * Math.sin(t), 195 + 12 * Math.cos(t), 170 + 12 * Math.sin(t), 'hair')); }
+  uEye.push(Q2(182, 154, 198, 144, 215, 156, 'fine'), L2(190, 182, 188, 187, 'fine'), L2(198, 183, 198, 188, 'fine'), L2(206, 181, 208, 186, 'fine'), Q2(112, 233, 118, 238, 126, 234, 'dark'), Q2(150, 254, 156, 258, 160, 254, 'fine')); first(uEye);
+  addBeforeDone(unicorn, [
+    { t: 'Silky mane', lv: [4, 5], say: 'Draw lots of long flowing lines inside the mane, each one following the same waves, so it looks like silky hair. Add a few lines to the forelock too.', p: 1, demo: 3, strokes: uManePro },
+    { t: 'Twisted horn', lv: [4, 5], say: 'Draw more slanted lines all the way up the horn, then shade the right side of each twist with tiny lines.', p: 2, demo: 4, strokes: uHorn },
+    { t: 'Ear detail', lv: [4, 5], say: 'Draw a line inside the ear and shade it with short lines.', p: 1, strokes: uEar },
+    { t: 'Sparkling eye', lv: [4], say: 'Draw tiny lines round the pupil, a crease above the eye, and three little lashes underneath. Darken the nostril and add a chin line.', p: 1, demo: 4, strokes: uEye },
+    { t: 'Form shading', lv: [4, 5], say: 'Shade the neck with long lines that follow its curve, and the cheek and nose with curved lines that wrap round them. Keep the front of the face light.', p: 1, demo: 4, strokes: uNeckPro } ]);
+
+  /* --- Baby dragon --- */
+  dragon.clips = { wingL: 'M152,215 L80,170 L95,205 L70,215 L95,232 L80,252 L146,250 Z', wingR: 'M248,215 L320,170 L305,205 L330,215 L305,232 L320,252 L254,250 Z', belly: 'M180,232 C162,268 168,322 186,336 L214,336 C232,322 238,268 220,232 Z', hornL: 'M158,94 L140,48 L178,82 Z', hornR: 'M242,94 L260,48 L222,82 Z' };
+  const gScales = []; { let r = 0; for (let y = 84; y < 344; y += 8, r++) for (let x = 132 + (r % 2) * 4.5; x < 270; x += 9) { const inHead = Math.hypot(x - 200, y - 140) < 60, inBody = inE(x, y, 200, 282, 64, 64) && y > 200; if (!(inHead || inBody) || inE(x, y, 200, 284, 34, 56) || inE(x, y, 200, 182, 41, 27) || Math.hypot(x - 176, y - 128) < 17 || Math.hypot(x - 224, y - 128) < 17) continue; gScales.push(Object.assign(Uq(x + (orr() - .5) * 2, y, 3.2, 'hair'), { clip: 1 })); } } first(gScales);
+  const gMembrane = []; for (const [clip, sx, pts] of [['wingL', 150, [[80, 170], [95, 205], [70, 215], [95, 232], [80, 252]]], ['wingR', 250, [[320, 170], [305, 205], [330, 215], [305, 232], [320, 252]]]]) for (let i = 0; i < pts.length - 1; i++) for (let u = .2; u < 1; u += .2) { const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u; gMembrane.push(Q2(sx, 226, (sx + x) / 2, (226 + y) / 2 + 4, x, y, 'hair', { clip })); } first(gMembrane);
+  const gHorns = []; for (const [b1, tip, b2, clip] of [[[158, 94], [140, 48], [178, 82], 'hornL'], [[242, 94], [260, 48], [222, 82], 'hornR']]) for (let t = .15; t < .85; t += .12) gHorns.push(L2(b1[0] + (tip[0] - b1[0]) * t, b1[1] + (tip[1] - b1[1]) * t, b2[0] + (tip[0] - b2[0]) * t, b2[1] + (tip[1] - b2[1]) * t, 'fine', { clip })); first(gHorns);
+  const gBelly = []; for (const y of [262, 290, 316]) for (let x = 180; x < 222; x += 4) gBelly.push(L2(x, y + 3, x, y + 9, 'hair', { clip: 'belly' })); first(gBelly);
+  const gEye = []; for (const [cx, cy] of [[176, 128], [224, 128]]) { for (let a = 0; a < 360; a += 30) { const t = rad(a); gEye.push(L2(cx + 7 * Math.cos(t), cy + 2 + 7 * Math.sin(t), cx + 11 * Math.cos(t), cy + 2 + 11 * Math.sin(t), 'hair')); } gEye.push(Q2(cx - 15, cy - 9, cx, cy - 20, cx + 15, cy - 9, 'fine')); } first(gEye);
+  const gClaws = first([158, 172, 186, 214, 228, 242].map(x => Q2(x - 2, 354, x, 361, x + 3, 355, 'dark')));
+  const gTail = first([.25, .5, .75].map(t => { const [x, y] = bz([[262, 320], [320, 330], [345, 300], [340, 272]], t); return Uq(x, y, 4, 'hair'); }).concat([{ d: 'M336,272 L340,252', tone: 'hair' }, { d: 'M342,268 L348,258', tone: 'hair' }]));
+  addBeforeDone(dragon, [
+    { t: 'Dragon scales', lv: [4, 5], say: 'Cover the head and body with tiny scales: small U shapes in rows. Leave the tummy, snout and eyes smooth. Watch a few, then fill the rest.', p: 1, demo: 5, strokes: gScales },
+    { t: 'Wing skin', lv: [4, 5], say: 'Draw thin curved lines from the shoulder out to every edge of each wing. This makes the stretchy wing skin.', p: 1, demo: 4, strokes: gMembrane },
+    { t: 'Horn rings', lv: [4, 5], say: 'Draw lines across each horn, like rings, getting closer together towards the tip.', p: 2, strokes: gHorns },
+    { t: 'Eye detail', lv: [4], say: 'Draw tiny lines round each pupil and a heavy brow above each eye.', p: 2, demo: 4, strokes: gEye },
+    { t: 'Tummy plates', lv: [4, 5], say: 'Shade under each stripe on the tummy with short up-and-down lines, so each plate looks raised.', p: 1, demo: 4, strokes: gBelly },
+    { t: 'Claws and tail', lv: [4, 5], say: 'Give each foot three dark claws, and add scales and lines to the tail tip.', p: 3, strokes: gClaws.concat(gTail) },
+    { t: 'Form shading', lv: [4, 5], say: 'Shade the right side of the head and body with curved lines that wrap round them, then cross them where it is darkest.', p: 2, demo: 4, strokes: arcs(200, 140, 62, 62, .6, .98, .04, -30, 100, 'hair', 1).concat(arcs(200, 282, 70, 66, .7, .98, .04, -20, 100, 'hair', 1), arcs(212, 290, 70, 66, .8, .98, .05, 20, 90, 'hair', 1)) } ]);
+
+  /* --- Helpful robot --- */
+  robot.clips = { head: RH, body: RB, heart: 'M200,250 C170,230 178,212 192,214 C198,215 200,220 200,222 C200,220 202,215 208,214 C222,212 230,230 200,250 Z', legL: 'M160,310 H184 V350 H160 Z', legR: 'M216,310 H240 V350 H216 Z' };
+  const rArmLA = [[130, 200], [100, 210], [92, 240], [98, 268]], rArmLB = [[130, 222], [114, 230], [110, 250], [116, 268]];
+  const rArmRA = rArmLA.map(([x, y]) => [400 - x, y]), rArmRB = rArmLB.map(([x, y]) => [400 - x, y]);
+  const rBevel = first([{ d: rrect(146, 86, 108, 78, 12), tone: 'fine' }, { d: rrect(136, 190, 128, 114, 9), tone: 'fine' }, L2(146, 102, 254, 102, 'fine'), L2(136, 206, 264, 206, 'fine'), L2(136, 298, 264, 298, 'fine')].concat([150, 164, 236, 250].map(x => ({ d: circ(x, 94, 1.8), tone: 'fine' })), [146, 160, 240, 254].map(x => ({ d: circ(x, 198, 1.8), tone: 'fine' }))));
+  const rVents = []; for (let y = 110; y <= 130; y += 5) rVents.push(L2(130, y, 138, y, 'fine'), L2(262, y, 270, y, 'fine')); first(rVents);
+  const rArms = across(rArmLA, rArmLB, .12, .92, .1, 'fine').concat(across(rArmRA, rArmRB, .12, .92, .1, 'fine'), [.2, .35].map(u => cub(lerpP(rArmRA, rArmRB, u), 'hair')), [{ d: circ(107, 280, 8), tone: 'hair' }, { d: circ(293, 280, 8), tone: 'hair' }]);
+  const rMetal = []; for (const x of [234, 241, 247, 252, 256, 259]) rMetal.push(L2(x, 88, x, 164, 'hair', { clip: 'head' })); for (const x of [238, 246, 253, 258, 262, 265, 268]) rMetal.push(L2(x, 192, x, 304, 'hair', { clip: 'body' }));
+  for (let y = 196; y < 306; y += 6) rMetal.push(L2(254, y, 270, y + 10, 'hair', { clip: 'body' })); for (let y = 92; y < 166; y += 6) rMetal.push(L2(250, y, 262, y + 8, 'hair', { clip: 'head' })); first(rMetal);
+  const rDetail = []; for (const x of [176, 182, 232, 238]) rDetail.push(L2(x, 312, x, 348, 'hair', { clip: x < 200 ? 'legL' : 'legR' })); rDetail.push(L2(160, 324, 184, 324, 'fine'), L2(216, 324, 240, 324, 'fine'), L2(152, 354, 192, 354, 'hair'), L2(208, 354, 248, 354, 'hair'));
+  for (let x = 204; x < 228; x += 3) rDetail.push(L2(x, 212, x, 250, 'hair', { clip: 'heart' }));
+  for (const [cx, cy] of [[172, 116], [228, 116]]) rDetail.push({ d: circ(cx, cy, 11), tone: 'fine' }, L2(cx - 9, cy - 7, cx - 5, cy - 11, 'fine'));
+  for (const y of [56, 64, 72]) rDetail.push(L2(196, y, 204, y, 'fine')); for (let a = 0; a < 360; a += 45) { const t = rad(a); rDetail.push(L2(200 + 12 * Math.cos(t), 42 + 12 * Math.sin(t), 200 + 17 * Math.cos(t), 42 + 17 * Math.sin(t), 'hair')); }
+  for (let x = 150; x < 262; x += 5) rDetail.push(L2(x, 368, x + 6, 380, 'hair')); first(rDetail);
+  addBeforeDone(robot, [
+    { t: 'Panels and rivets', lv: [4, 5], say: 'Real metal has thickness. Draw a second rounded box just inside the head and body, seam lines across, and tiny rivets along them.', p: 2, demo: 4, strokes: rBevel },
+    { t: 'Vents and joints', lv: [4, 5], say: 'Draw air vents on the ears, then rings all the way down each bendy arm, like a hose.', p: 2, demo: 4, strokes: rVents.concat(rArms) },
+    { t: 'Shiny metal', lv: [4, 5], say: 'Metal is bright on one side and dark on the other. Draw straight up-and-down lines on the right of the head and body, closer together towards the edge, then cross them at the very edge.', p: 2, demo: 4, strokes: rMetal },
+    { t: 'Finishing details', lv: [4, 5], say: 'Shade the legs and heart, add lens rings and a glint to each eye, rings on the antenna with a glow, and a shadow on the ground.', p: 2, demo: 5, strokes: rDetail } ]);
 
   window.PIP_LESSONS = [
     apple,

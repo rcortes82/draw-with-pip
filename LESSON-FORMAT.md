@@ -36,10 +36,10 @@ Tones: `guide` (helper line, rubbed out later), `line`, `stem` (thick line), `hl
 
 ## House rules
 - Light always comes from the top left.
-- Easy: no helper lines, no rubbing out, at most 8 drawing steps.
-- Intermediate: helper shapes, outline, light, one shading layer, cast shadow.
-- Advanced: add a darker layer and one texture step (freckles, fur, feathers).
-- Pro: add reflected light (eraser lift) and deep shadows.
+- Easy: the whole picture, simply: outline, main features, one soft shading layer. No helper lines or rubbing out. About 8–10 drawing steps.
+- Intermediate: adds helper shapes, structure details (e.g. an owl's facial disc, layered feathers) and setting props (leaves, rocks).
+- Advanced: adds fine detail (eye irises, bark, fur or feather texture) and a simple background that sets the light source (moon, sun, horizon).
+- Pro: adds full value range: a toned background (sky hatching that leaves a glow), cross-hatching in the darkest areas, deep shadows and reflected light.
 - Animator: only for characters. Teach feelings (eyes, eyebrows, mouth), poses and squash-and-stretch with original characters. Never copy existing cartoon characters.
 
 ## How a child's tier is set
