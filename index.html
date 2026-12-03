@@ -135,6 +135,7 @@ body.inLesson #homeBtn{visibility:visible}
 .sw[aria-checked=true]{background:var(--desk)}
 .sw[aria-checked=true]::after{left:32px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
+.vpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vpick select{max-width:280px}
 .seg button,.swatch{border-color:var(--line);background:#fff;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--desk);color:#fff;border-color:var(--desk)}
 .swatch{width:44px;height:44px;min-height:0;padding:0;border-radius:50%}
@@ -224,6 +225,8 @@ body.calm .pipS,body.calm .star{animation:none!important}
   <div class="row"><h2 id="stitle">Grown-ups</h2><button class="go" id="closeSet">Done</button></div>
   <h3>Pip and drawing</h3>
   <div class="row"><span>Pip reads aloud<small>Speaks each step</small></span><button class="sw" role="switch" data-k="voice" aria-label="Pip reads aloud"></button></div>
+  <div class="row vrow"><span>Pip's voice<small id="voiceNote"></small></span><div class="vpick"><select id="voiceSel" aria-label="Pip's voice"></select><button type="button" class="plain" id="voiceTry">Play sample</button></div></div>
+  <div class="row vrow"><span>Voice speed</span><div class="seg"><button data-vrate="slow">Slow</button><button data-vrate="normal">Normal</button><button data-vrate="quick">Quick</button></div></div>
   <div class="row"><span>Direction arrows<small>Show which way the pencil goes</small></span><button class="sw" role="switch" data-k="arrows" aria-label="Direction arrows"></button></div>
   <div class="row"><span>Calm mode<small>No bouncing or sparkles</small></span><button class="sw" role="switch" data-k="calm" aria-label="Calm mode"></button></div>
   <div class="row"><span>Drawing speed</span><div class="seg"><button data-slow="1">Slow</button><button data-slow="0">Normal</button></div></div>
@@ -282,11 +285,26 @@ function star(x,y,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI
 function arrowAt(p,Lh,t){const a=p.getPointAtLength(Lh*t),b=p.getPointAtLength(Math.min(Lh,Lh*t+1.5));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;return el('polygon',{points:'-5,-6 7,0 -5,6',class:'sa',transform:'translate('+a.x.toFixed(1)+','+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')'})}
 
 /* speech and screen */
-let voice=null;const hasTTS='speechSynthesis' in window;
-function pickVoice(){if(!hasTTS)return;const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+let voice=null,VOICES=[];const hasTTS='speechSynthesis' in window;
+if(set.vrate==null)set.vrate=set.slow?'slow':'normal';
+if(set.voiceName==null)set.voiceName='';
+const vQual=x=>{const id=x.name+' '+x.voiceURI;return /premium/i.test(id)?3:/enhanced/i.test(id)?2:/eloquence/i.test(id)?0:1};
+const vGB=x=>/en[-_]GB/i.test(x.lang);
+const vPlace=x=>({GB:'UK',US:'US',AU:'Australia',IE:'Ireland',NZ:'New Zealand',ZA:'South Africa',IN:'India',SC:'Scotland'})[(x.lang.split(/[-_]/)[1]||'').toUpperCase()]||x.lang;
+function pickVoice(){if(!hasTTS)return;
+ VOICES=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!/speech\.synthesis\.voice\./i.test(x.voiceURI))
+  .sort((a,b)=>((vGB(b)?4:0)+vQual(b))-((vGB(a)?4:0)+vQual(a))||a.name.localeCompare(b.name));
+ voice=(set.voiceName&&VOICES.find(x=>x.voiceURI===set.voiceName))||VOICES[0]||null;
+ fillVoices()}
+function fillVoices(){const sel=$('voiceSel');if(!sel)return;
+ const lab=x=>x.name.replace(/\s*\((premium|enhanced)\)/i,'')+' · '+vPlace(x)+(vQual(x)===3?' · best':vQual(x)===2?' · good':'');
+ sel.innerHTML='<option value="">Automatic'+(VOICES[0]?' ('+esc(VOICES[0].name.replace(/\s*\((premium|enhanced)\)/i,''))+')':'')+'</option>'+VOICES.map(x=>'<option value="'+esc(x.voiceURI)+'">'+esc(lab(x))+'</option>').join('');
+ sel.value=VOICES.some(x=>x.voiceURI===set.voiceName)?set.voiceName:'';
+ $('voiceNote').textContent=!VOICES.length?'No English voices found on this iPad':VOICES.some(x=>vQual(x)>=2)?'Voices from this iPad':'For a nicer voice: iPad Settings → Accessibility → Spoken Content → Voices → English'}
 if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function hush(){if(hasTTS)try{speechSynthesis.cancel()}catch(e){}}
-function talk(t,pipId){const pip=$(pipId||'lpip');pip.classList.remove('talk');void pip.getBoundingClientRect();pip.classList.add('talk');if(!hasTTS||!set.voice)return;try{hush();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang='en-GB';u.rate=set.slow?.82:.92;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(!hasTTS)return;try{hush();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=({slow:.78,normal:.92,quick:1.04})[set.vrate]||.92;u.pitch=vQual(voice||{name:'',voiceURI:''})>=2?1:1.1;speechSynthesis.speak(u)}catch(e){}}
+function talk(t,pipId){const pip=$(pipId||'lpip');pip.classList.remove('talk');void pip.getBoundingClientRect();pip.classList.add('talk');if(!set.voice)return;say(t)}
 let wl=null;
 async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('lesson').hidden)wake()});
@@ -424,6 +442,8 @@ function renderSet(){
  document.documentElement.style.setProperty('--hi',set.hi);document.body.classList.toggle('calm',!!set.calm);
  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-checked',String(!!set[b.dataset.k])));
  document.querySelectorAll('[data-slow]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.slow===(set.slow?1:0))));
+ document.querySelectorAll('[data-vrate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vrate===set.vrate)));
+ document.querySelectorAll('.vrow').forEach(r=>r.hidden=!hasTTS);if(hasTTS&&!VOICES.length)pickVoice();
  document.querySelectorAll('[data-hi]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hi===set.hi)));
  $('kidList').innerHTML=db.kids.length?db.kids.map(c=>'<div class="kidrow"><b>'+esc(c.name)+(c.check?' <span class="small">check: '+TIERS[c.check.tier]+', '+fmtDate(c.check.at)+'</span>':'')+'</b><select data-lvkid="'+esc(c.id)+'" aria-label="Level for '+esc(c.name)+'">'+tierOpts(c.tier)+'</select><button type="button" class="plain" data-check="'+esc(c.id)+'">Drawing check</button><button type="button" class="plain" data-del="'+esc(c.id)+'">Remove</button></div>').join(''):'<p class="small">No children added yet.</p>';
  $('wishList').innerHTML=db.wishes.length?db.wishes.map(w=>'<li>'+esc(wishLine(w))+'</li>').join(''):'<li>No wishes yet.</li>';
@@ -432,6 +452,8 @@ function openSet(focusAdd){renderSet();$('sheet').hidden=false;(focusAdd?$('kNam
 function closeSet(){$('sheet').hidden=true;$('wishText').hidden=true;$('setStatus').textContent='';if(!$('home').hidden)renderHome();$('setBtn').focus()}
 $('setBtn').addEventListener('click',()=>openSet(false));
 $('closeSet').addEventListener('click',closeSet);
+$('voiceSel').addEventListener('change',e=>{set.voiceName=e.target.value;voice=(set.voiceName&&VOICES.find(x=>x.voiceURI===set.voiceName))||VOICES[0]||null;save();say("Hi! I'm Pip. Let's draw something together.")});
+$('voiceTry').addEventListener('click',()=>say("Hi! I'm Pip. Let's draw something together."));
 let delArm=null;
 $('sheet').addEventListener('click',e=>{const t=e.target;
  if(t===$('sheet')){closeSet();return}
@@ -440,6 +462,7 @@ $('sheet').addEventListener('click',e=>{const t=e.target;
  if(t.dataset.check){startCheck(t.dataset.check);return}
  if(t.dataset.k){set[t.dataset.k]=!set[t.dataset.k];if(t.dataset.k==='voice'&&!set.voice)hush()}
  else if(t.dataset.slow)set.slow=t.dataset.slow==='1';
+ else if(t.dataset.vrate){set.vrate=t.dataset.vrate;save();renderSet();say('This is how fast I talk.');return}
  else if(t.dataset.hi)set.hi=t.dataset.hi;
  else return;
  save();renderSet()});
@@ -485,7 +508,7 @@ $('cBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  else if(t.dataset.score!=null){chk.score+=+t.dataset.score;chk.i++;chk.phase='draw';renderCheck()}
  else if(t.id==='cUse'||t.id==='cOwn'){const tier=scoreTier(chk.score);chk.kid.check={score:chk.score,tier,at:Date.now()};if(t.id==='cUse'){chk.kid.tier=tier;chk.kid.snooze=chk.kid.hist.length}db.cur=chk.kid.id;save();chk=null;goHome();if(t.id==='cOwn')openSet(false)}});
 
-$('note').textContent='Version 0.8 · '+LS.filter(l=>l.steps).length+' of '+LS.length+' drawings ready · Names, levels and wishes stay on this iPad.';
+$('note').textContent='Version 0.8.1 · '+LS.filter(l=>l.steps).length+' of '+LS.length+' drawings ready · Names, levels and wishes stay on this iPad.';
 renderSet();renderHome();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
