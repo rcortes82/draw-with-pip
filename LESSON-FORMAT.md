@@ -1,0 +1,48 @@
+# Draw with Pip: lesson format
+
+Every lesson is one object in `lessons.js` (`window.PIP_LESSONS`). To add a lesson, add an object, then bump `VERSION` in `sw.js` so the iPads download it.
+
+## Lesson
+| Field | Meaning |
+|---|---|
+| `id` | Short unique name, e.g. `dino` |
+| `name` | Title on the card, e.g. `Friendly dinosaur` |
+| `theme` | One of `animals`, `food`, `vehicles`, `nature`, `fantasy`, `space` (Pip's ideas favour a child's themes) |
+| `minTier`, `maxTier` | Ability range, 1–5. Below `minTier` the card is locked; above `maxTier` the child gets the `maxTier` steps |
+| `skills` | Shown on the card |
+| `clip` | Outline path of the main shape; shading strokes with `clip: 1` stay inside it |
+| `twists` | 3–4 bonus ideas, written to follow "then …" e.g. `give it a party hat` |
+| `steps` | Ordered steps (below). A lesson with no `steps` shows as "coming next" |
+
+## Step
+| Field | Meaning |
+|---|---|
+| `t` | Short title (2–3 words) |
+| `say` | What Pip says: one instruction, short sentences, no idioms |
+| `say1` | Optional simpler wording for Easy |
+| `lv` | Tiers that see this step: 1 Easy, 2 Intermediate, 3 Advanced, 4 Pro, 5 Animator. Omit for all. Two steps can share a title with different `lv` to give a tier its own version |
+| `p` | Pencil pressure: 0 eraser, 1 very light, 2 light, 3 a bit harder |
+| `preview` | First step only: shows the finished drawing faintly |
+| `erase` | Rubs out every earlier `guide` stroke |
+| `sun`, `ray` | Show the light source (top left) / an arrow from it |
+| `page` | Starts a fresh sheet of paper (earlier strokes are hidden) |
+| `labels` | `[[x, y, 'text'], …]` words printed on the picture |
+| `done` | Last step only |
+| `strokes` | Lines drawn in order (below) |
+
+## Stroke
+`{ d, tone, arrow, clip }`. `d` is an SVG path on a 400 × 400 page, drawn in the direction the child's pencil should move.
+Tones: `guide` (helper line, rubbed out later), `line`, `stem` (thick line), `hl` (highlight outline), `shade`, `dark`, `fill` (coloured-in shape), `white` (sparkle left white), `lift` (eraser line that lifts graphite off).
+
+## House rules
+- Light always comes from the top left.
+- Easy: no helper lines, no rubbing out, at most 8 drawing steps.
+- Intermediate: helper shapes, outline, light, one shading layer, cast shadow.
+- Advanced: add a darker layer and one texture step (freckles, fur, feathers).
+- Pro: add reflected light (eraser lift) and deep shadows.
+- Animator: only for characters. Teach feelings (eyes, eyebrows, mouth), poses and squash-and-stretch with original characters. Never copy existing cartoon characters.
+
+## How a child's tier is set
+1. Pip's drawing check: 4 paper drawings, each compared with 3 example pictures (scored 0–2, shown in random order, after the child has drawn). Total 0–1 Easy, 2–3 Intermediate, 4–5 Advanced, 6–7 Pro, 8 Animator. A grown-up confirms.
+2. Progress: after each drawing the child taps Tricky / Just right / Easy-peasy. Pip suggests moving up after 3 drawings at the current tier that all felt easy or just right (at least one easy-peasy, 3 replays or fewer in total), and suggests a comfier tier after 2 tricky ones in a row. A grown-up confirms; "Not yet" pauses suggestions for 2 drawings.
+- One instruction per step, and the direction arrow must match the words.

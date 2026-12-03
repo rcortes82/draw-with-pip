@@ -1,0 +1,15 @@
+{
+  "name": "Draw with Pip",
+  "short_name": "Draw with Pip",
+  "description": "Step-by-step pencil drawing lessons for children.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#262a55",
+  "theme_color": "#262a55",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
