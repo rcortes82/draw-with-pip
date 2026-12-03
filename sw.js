@@ -1,5 +1,5 @@
 /* Draw with Pip — offline cache. Bump VERSION on every release so iPads pick up the new files. */
-const VERSION = 'pip-0.3.0';
+const VERSION = 'pip-0.4.0';
 const CORE = ['./', './index.html', './lessons.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
