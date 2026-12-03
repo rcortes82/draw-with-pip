@@ -32,7 +32,7 @@ Every lesson is one object in `lessons.js` (`window.PIP_LESSONS`). To add a less
 
 ## Stroke
 `{ d, tone, arrow, clip }`. `d` is an SVG path on a 400 × 400 page, drawn in the direction the child's pencil should move.
-Tones: `guide` (helper line, rubbed out later), `line`, `stem` (thick line), `hl` (highlight outline), `shade`, `dark`, `fill` (coloured-in shape), `white` (sparkle left white), `lift` (eraser line that lifts graphite off).
+Tones: `guide` (helper line, rubbed out later), `line`, `mid` (medium line), `stem` (thick line), `hl` (highlight outline), `shade`, `dark`, `fill` (coloured-in shape), `white` (sparkle left white), `lift` (eraser line that lifts graphite off).
 
 ## House rules
 - Light always comes from the top left.
@@ -41,6 +41,12 @@ Tones: `guide` (helper line, rubbed out later), `line`, `stem` (thick line), `hl
 - Advanced: adds fine detail (eye irises, bark, fur or feather texture) and a simple background that sets the light source (moon, sun, horizon).
 - Pro: adds full value range: a toned background (sky hatching that leaves a glow), cross-hatching in the darkest areas, deep shadows and reflected light.
 - Animator: only for characters. Teach feelings (eyes, eyebrows, mouth), poses and squash-and-stretch with original characters. Never copy existing cartoon characters.
+
+## Lifelike levels (Advanced and Pro)
+Advanced and Pro are traced from a real source drawing, not built from shapes in code: hand-built curves cannot reach a lifelike standard.
+- The source must be a drawing Rich made or generated himself, or one that is clearly public domain. Never trace stock or copyrighted art.
+- Pipeline (in `tools/trace`): `trace.py` turns ink lines into centre-line strokes and solid black areas into hatching; `group.py` sorts strokes into teaching steps using region outlines (`regions.json`); `build.py` adds soft shading in the white gaps (`shade.json`) and writes the stroke data.
+- Easy, Intermediate and Animator stay simple cartoon drawings built in code.
 
 ## How a child's tier is set
 1. Pip's drawing check: 4 paper drawings, each compared with 3 example pictures (scored 0–2, shown in random order, after the child has drawn). Total 0–1 Easy, 2–3 Intermediate, 4–5 Advanced, 6–7 Pro, 8 Animator. A grown-up confirms.
