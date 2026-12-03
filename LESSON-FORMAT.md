@@ -32,7 +32,7 @@ Every lesson is one object in `lessons.js` (`window.PIP_LESSONS`). To add a less
 
 ## Stroke
 `{ d, tone, arrow, clip }`. `d` is an SVG path on a 400 × 400 page, drawn in the direction the child's pencil should move.
-Tones: `guide` (helper line, rubbed out later), `line`, `mid` (medium line), `stem` (thick line), `hl` (highlight outline), `shade`, `dark`, `fill` (coloured-in shape), `white` (sparkle left white), `lift` (eraser line that lifts graphite off).
+Tones: `guide` (helper line, rubbed out later), `line`, `mid` (medium line), `stem` (thick line), `hl` (highlight outline), `shade`, `soft` (light hatching), `hair` (fine hatching), `dark`, `fill` (coloured-in shape), `white` (sparkle left white), `lift` (eraser line that lifts graphite off).
 
 ## House rules
 - Light always comes from the top left.
@@ -46,6 +46,8 @@ Tones: `guide` (helper line, rubbed out later), `line`, `mid` (medium line), `st
 Advanced and Pro are traced from a real source drawing, not built from shapes in code: hand-built curves cannot reach a lifelike standard.
 - The source must be a drawing Rich made or generated himself, or one that is clearly public domain. Never trace stock or copyrighted art.
 - Pipeline (in `tools/trace`): `trace.py` turns ink lines into centre-line strokes and solid black areas into hatching; `group.py` sorts strokes into teaching steps using region outlines (`regions.json`); `build.py` adds soft shading in the white gaps (`shade.json`) and writes the stroke data.
+- Pencil drawings with shading (`tools/trace/pencil`): `pencil.py <folder>` reads `src.jpg` and `cfg.json` from the folder; the settings for each drawing are kept here as `<name>.json` (the subject outline, the parts that become steps, and tuning). Rich's source images are kept outside the repository. It traces the drawn lines with hysteresis so they stay long and unbroken, fills small solid shapes such as pupils and spots, and builds three layers of hatching from the drawing's own light and dark. `pack.py` writes the compact `TRX` data in `lessons.js`; `lifeSteps()` in `lessons.js` turns it into steps.
+- Advanced gets the main lines, one layer of shading and the darkest places. Pro adds fine detail (fur, scales, feathers), denser shading, cross-hatching and a third layer for the darkest darks.
 - Easy, Intermediate and Animator stay simple cartoon drawings built in code.
 
 ## How a child's tier is set

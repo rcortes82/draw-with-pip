@@ -258,7 +258,7 @@ const TIERS=['','Easy','Intermediate','Advanced','Pro','Animator'];
 const TIERDESC=['','Simple shapes, no helper lines','Helper shapes and light shading','Darker shading and texture','Reflected light and deep shadows','Feelings, expressions and characters'];
 const THEMES=['animals','food','vehicles','nature','fantasy','space'];
 const WISHES=['Dinosaur','Unicorn','Rocket','Puppy','Kitten','Fish','Dragon','Butterfly','House','Robot','Flower','Train'];
-const TONE={guide:['#9aa3ad',1.6,1],hl:['#a9b0b8',1.4,1],line:['#34343a',3,1],mid:['#34343a',1.8,1],stem:['#34343a',4.5,1],shade:['#5a5a62',2,.7],fine:['#3a3a42',1.2,.85],hair:['#4a4a54',.9,.75],lift:['#fffdf8',6,.9],dark:['#2a2a30',3,.85],fill:['#2a2a30',0,1],white:['#fffdf8',0,1]};
+const TONE={guide:['#9aa3ad',1.6,1],hl:['#a9b0b8',1.4,1],line:['#34343a',3,1],mid:['#34343a',1.8,1],stem:['#34343a',4.5,1],shade:['#5a5a62',2,.7],fine:['#3a3a42',1.2,.85],soft:['#5f5f68',1.1,.72],hair:['#4a4a54',.9,.75],lift:['#fffdf8',6,.9],dark:['#2a2a30',3,.85],fill:['#2a2a30',0,1],white:['#fffdf8',0,1]};
 const PRESS=[['Rub gently','Use the eraser, not the pencil'],['Very light','Barely touch the paper'],['Light','A gentle, steady line'],['A bit harder','Press a little more']];
 const HI=['#FF7A1A','#1E7BFF','#9B3DF5','#E0218A'];
 
@@ -485,7 +485,7 @@ $('cBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  else if(t.dataset.score!=null){chk.score+=+t.dataset.score;chk.i++;chk.phase='draw';renderCheck()}
  else if(t.id==='cUse'||t.id==='cOwn'){const tier=scoreTier(chk.score);chk.kid.check={score:chk.score,tier,at:Date.now()};if(t.id==='cUse'){chk.kid.tier=tier;chk.kid.snooze=chk.kid.hist.length}db.cur=chk.kid.id;save();chk=null;goHome();if(t.id==='cOwn')openSet(false)}});
 
-$('note').textContent='Version 0.7 · '+LS.filter(l=>l.steps).length+' of '+LS.length+' drawings ready · Names, levels and wishes stay on this iPad.';
+$('note').textContent='Version 0.8 · '+LS.filter(l=>l.steps).length+' of '+LS.length+' drawings ready · Names, levels and wishes stay on this iPad.';
 renderSet();renderHome();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
